@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لمسة | تهنئة تخرج</title>
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/ge-ss-two">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/l10n/ar.js"></script>
+<style>
+:root{
+  --bg:#060C08;
+  --gold:#C9A961;
+  --gold-l:#E5C77C;
+  --gold-p:#F5E6B8;
+  --gold-d:#8B6914;
+  --purple:#1A6B9A;
+  --purple-l:#2E86C1;
+  --purple-d:#0D4A7A;
+  --text:#F0F8F2;
+  --text-dim:#6A8A72;
+  --ge:'GE SS Two','Tajawal',sans-serif;
+  --amiri:'Amiri',serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--ge);min-height:100vh;overflow-x:hidden;direction:rtl;-webkit-font-smoothing:antialiased}
+
+/* bg */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+.bg::before{content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 0%,rgba(26,107,154,.12),transparent 60%),
+    radial-gradient(ellipse 40% 30% at 50% 100%,rgba(26,107,154,.08),transparent 60%)}
+.bg svg{position:absolute;inset:0;width:100%;height:100%;opacity:.035}
+
+/* particles */
+.particles{position:fixed;inset:0;z-index:1;pointer-events:none}
+.particle{position:absolute;width:2px;height:2px;background:var(--purple-l);border-radius:50%;animation:float var(--dur) linear infinite;opacity:0}
+@keyframes float{0%{transform:translateY(100vh) translateX(0);opacity:0}10%{opacity:.4}90%{opacity:.2}100%{transform:translateY(-10vh) translateX(var(--x));opacity:0}}
+
+/* progress */
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:999;background:rgba(26,107,154,.15)}
+.progress-fill{height:100%;width:50%;background:linear-gradient(90deg,var(--purple-d),var(--purple-l),var(--gold));box-shadow:0 0 10px var(--purple-l);transition:width .6s ease}
+
+/* music */
+.music-btn{position:fixed;bottom:22px;right:20px;z-index:100;width:44px;height:44px;border-radius:50%;background:rgba(6,12,8,.9);border:1px solid rgba(46,134,193,.4);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;box-shadow:0 4px 15px rgba(0,0,0,.5)}
+.music-btn svg{width:20px;height:20px;fill:var(--purple-l)}
+
+/* wa */
+.wa-btn{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:100;display:flex;align-items:center;gap:8px;padding:11px 22px;background:#25D366;border-radius:30px;text-decoration:none;color:#fff;font-family:var(--ge);font-size:14px;font-weight:600;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:all .3s}
+.wa-btn svg{width:20px;height:20px;fill:#fff}
+
+/* brand */
+.brand{position:relative;z-index:10;padding:28px 20px 16px;text-align:center}
+.brand-logo{font-family:var(--amiri);font-size:clamp(38px,8vw,56px);font-weight:700;background:linear-gradient(180deg,var(--gold-p) 0%,var(--gold) 50%,var(--gold-d) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.brand-sub{font-size:11px;color:var(--purple-l);letter-spacing:4px;margin-top:6px;opacity:.8}
+.social-row{display:flex;justify-content:center;gap:12px;margin-top:12px}
+.social-link{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:rgba(26,107,154,.1);border:1px solid rgba(46,134,193,.3);border-radius:20px;font-size:12px;color:var(--purple-l);text-decoration:none;transition:all .3s}
+.social-link:hover{background:rgba(26,107,154,.2);border-color:var(--purple-l)}
+.social-link svg{width:14px;height:14px;fill:currentColor}
+
+/* wrap */
+.wrap{position:relative;z-index:2;max-width:480px;margin:0 auto;padding:0 16px 100px}
+.step{display:none;animation:stepIn .6s cubic-bezier(.16,1,.3,1) forwards}
+.step.active{display:block}
+@keyframes stepIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* titles */
+.sec-title{text-align:center;margin:24px 0 18px}
+.sec-title h2{font-family:var(--amiri);font-size:clamp(26px,6vw,38px);font-weight:700;background:linear-gradient(180deg,var(--gold-p) 0%,var(--gold) 50%,var(--gold-d) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sec-title .sub{font-size:11px;color:var(--purple-l);letter-spacing:3px;opacity:.8;margin-top:4px}
+.divider{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px auto 6px;max-width:200px}
+.divider .line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--purple-l),transparent)}
+.divider .orn{color:var(--gold);font-size:14px}
+
+/* card */
+.card{background:linear-gradient(180deg,rgba(8,20,12,.7),rgba(6,16,8,.85));border:1px solid rgba(46,134,193,.2);border-radius:8px;padding:22px 18px;backdrop-filter:blur(10px);box-shadow:0 4px 30px rgba(0,0,0,.5)}
+
+/* fields */
+.field{margin-bottom:14px}
+.field-label{display:block;font-size:12px;color:var(--purple-l);letter-spacing:1px;margin-bottom:6px;font-family:var(--ge)}
+.input{width:100%;background:rgba(0,0,0,.45);border:1px solid rgba(46,134,193,.25);color:var(--text);font-family:var(--ge);font-size:15px;padding:11px 14px;outline:none;border-radius:4px;direction:rtl;text-align:right;transition:all .3s}
+.input:focus{border-color:var(--purple-l);background:rgba(0,0,0,.65);box-shadow:0 0 0 2px rgba(46,134,193,.15)}
+.input::placeholder{color:rgba(46,134,193,.3);font-size:13px}
+.input[readonly]{cursor:pointer}
+.input.locked{background:rgba(46,134,193,.06)!important;border-color:rgba(46,134,193,.4)!important;color:var(--gold-l)!important;cursor:not-allowed!important}
+
+/* toggle */
+.toggle-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.toggle-label{font-size:13px;color:var(--text-dim)}
+.toggle{position:relative;width:44px;height:24px;background:rgba(46,134,193,.2);border-radius:12px;cursor:pointer;transition:all .3s;border:1px solid rgba(46,134,193,.3)}
+.toggle.on{background:var(--purple-l);border-color:var(--purple-l)}
+.toggle::after{content:'';position:absolute;width:18px;height:18px;background:#fff;border-radius:50%;top:2px;right:2px;transition:all .3s}
+.toggle.on::after{right:auto;left:2px}
+
+/* degree select */
+.degree-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.degree-card{padding:10px 6px;text-align:center;cursor:pointer;font-size:12px;color:var(--text-dim);background:rgba(0,0,0,.3);border:1px solid rgba(46,134,193,.2);border-radius:4px;transition:all .3s}
+.degree-card.sel{border-color:var(--gold);color:var(--gold);background:rgba(201,169,97,.08)}
+
+/* lock badge */
+.lock-badge{display:none;align-items:center;gap:5px;font-size:11px;color:var(--text-dim);float:left;margin-top:2px}
+.lock-badge svg{width:12px;height:12px;fill:var(--text-dim)}
+.unlock-btn{background:transparent;border:1px solid rgba(46,134,193,.4);color:var(--purple-l);font-family:var(--ge);font-size:11px;padding:3px 10px;border-radius:12px;cursor:pointer;transition:all .3s}
+
+/* checkbox */
+.checkbox{display:flex;align-items:center;gap:12px;padding:12px 14px;background:rgba(0,0,0,.3);border:1px solid rgba(46,134,193,.2);border-radius:4px;cursor:pointer;transition:all .3s}
+.cbox{width:22px;height:22px;border:1.5px solid var(--purple-l);border-radius:3px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .3s}
+.cbox.checked{background:var(--purple-l)}
+.cbox.checked::after{content:'✓';color:#fff;font-size:14px;font-weight:700}
+.cbox-label{font-size:13px;color:var(--text);flex:1;line-height:1.5}
+
+/* flatpickr */
+.flatpickr-calendar{background:#081208!important;border:1px solid rgba(46,134,193,.3)!important;box-shadow:0 8px 30px rgba(0,0,0,.8)!important;border-radius:8px!important;font-family:var(--ge)!important}
+.flatpickr-day{color:var(--text)!important}
+.flatpickr-day:hover,.flatpickr-day.selected{background:var(--purple-l)!important;color:#fff!important;border-color:var(--purple-l)!important}
+.flatpickr-months .flatpickr-month{background:#081208!important;color:var(--purple-l)!important}
+.flatpickr-weekday{color:var(--purple-d)!important}
+.flatpickr-current-month{color:var(--purple-l)!important}
+.numInput{color:var(--text)!important;background:transparent!important}
+.flatpickr-time input{color:var(--text)!important;background:rgba(0,0,0,.4)!important}
+
+/* Hijri picker */
+.hijri-picker-popup{position:absolute;z-index:1000;background:#081208;border:1px solid rgba(46,134,193,.3);border-radius:8px;padding:16px;box-shadow:0 8px 30px rgba(0,0,0,.8);min-width:280px;direction:rtl}
+.hijri-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.hijri-nav button{background:transparent;border:1px solid rgba(46,134,193,.3);color:var(--purple-l);border-radius:4px;padding:4px 10px;cursor:pointer;font-family:var(--ge);font-size:13px}
+.hijri-nav .month-year{font-family:var(--ge);font-size:14px;color:var(--purple-l)}
+.hijri-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:6px}
+.hijri-weekdays span{text-align:center;font-size:11px;color:var(--purple-d);padding:4px}
+.hijri-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;direction:rtl}
+.hijri-day{padding:8px 4px;text-align:center;border-radius:4px;cursor:pointer;font-size:13px;color:var(--text);transition:all .2s}
+.hijri-day:hover{background:rgba(46,134,193,.15);color:var(--purple-l)}
+.hijri-day.sel{background:var(--purple-l);color:#fff;font-weight:700}
+.hijri-day.other{opacity:.3}
+
+/* btns */
+.btn{width:100%;padding:13px 20px;background:linear-gradient(135deg,var(--purple-d) 0%,var(--purple-l) 40%,#52C97A 60%,var(--purple-l) 80%,var(--purple-d) 100%);background-size:200%;background-position:100% 0;color:#fff;font-family:var(--ge);font-size:15px;font-weight:700;border:none;border-radius:30px;cursor:pointer;transition:all .4s;box-shadow:0 4px 20px rgba(26,107,154,.4)}
+.btn:hover:not(:disabled){background-position:0 0;transform:translateY(-2px);box-shadow:0 8px 30px rgba(26,107,154,.5)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-ghost{width:100%;padding:11px 20px;background:transparent;border:1px solid rgba(46,134,193,.4);color:var(--purple-l);font-family:var(--ge);font-size:14px;border-radius:30px;cursor:pointer;transition:all .3s;margin-top:8px}
+.btn-ghost:hover{background:rgba(46,134,193,.08);border-color:var(--purple-l)}
+
+/* canvas */
+.canvas-wrap{position:relative;margin:18px auto;max-width:420px;border-radius:12px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.7),0 0 60px rgba(26,107,154,.2)}
+.canvas-wrap canvas{width:100%;height:auto;display:block}
+.canvas-loading{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 20px;gap:16px;background:#060C08;aspect-ratio:814/1448}
+.spin{width:44px;height:44px;border:2px solid rgba(46,134,193,.2);border-top-color:var(--purple-l);border-radius:50%;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin-text{font-size:12px;color:var(--purple-l);letter-spacing:2px;font-family:var(--ge)}
+
+/* order screen */
+#orderScreen{display:none;position:fixed;inset:0;z-index:9999;background:#060C08;flex-direction:column;align-items:center;justify-content:center;padding:30px 20px;gap:20px;text-align:center}
+
+/* actions */
+.actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.actions-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* toast */
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(6,16,8,.95);backdrop-filter:blur(10px);border:1px solid var(--purple-l);color:var(--purple-l);padding:12px 22px;font-size:13px;border-radius:30px;opacity:0;transition:all .4s;z-index:1000;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.footer{text-align:center;padding:32px 20px 100px;font-size:11px;color:var(--text-dim);letter-spacing:2px;opacity:.6;line-height:2}
+.footer .brand-name{font-family:var(--amiri);font-size:16px;color:var(--gold)}
+</style>
+</head>
+<body>
+
+<div class="bg">
+  <svg viewBox="0 0 1200 1800" xmlns="http://www.w3.org/2000/svg">
+    <text x="50"  y="200"  font-family="Amiri,serif" font-size="90"  fill="#2E86C1" transform="rotate(-12 50 200)">وآخر دعواهم أن الحمد لله</text>
+    <text x="400" y="500"  font-family="Amiri,serif" font-size="80"  fill="#2E86C1" transform="rotate(8 400 500)">تهنئة تخرج</text>
+    <text x="60"  y="800"  font-family="Amiri,serif" font-size="100" fill="#2E86C1" transform="rotate(-6 60 800)">الحمد لله الذي يسر البدايات</text>
+    <text x="350" y="1100" font-family="Amiri,serif" font-size="85"  fill="#2E86C1" transform="rotate(10 350 1100)">وبلغنا الغايات</text>
+    <text x="80"  y="1400" font-family="Amiri,serif" font-size="90"  fill="#2E86C1" transform="rotate(-8 80 1400)">ألف مبروك</text>
+  </svg>
+</div>
+
+<div class="particles" id="particles"></div>
+<div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+
+<audio id="bgMusic" loop><source src="/assets/music/wedding.mp3" type="audio/mpeg"></audio>
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+  <svg id="musicIcon" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+</button>
+
+<a class="wa-btn" href="https://wa.me/966536213415" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.091.539 4.074 1.492 5.798L0 24l6.384-1.469A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.369l-.36-.214-3.726.857.886-3.625-.234-.373A9.818 9.818 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182S21.818 6.578 21.818 12 17.422 21.818 12 21.818z"/></svg>
+  الدعم الفني
+</a>
+
+<!-- شاشة رقم الطلب -->
+<div id="orderScreen">
+  <div style="font-size:48px">🎓</div>
+  <div style="font-family:var(--amiri);font-size:34px;font-weight:700;background:linear-gradient(180deg,var(--gold-p),var(--gold),var(--gold-d));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">لمسة</div>
+  <div style="font-size:11px;color:var(--purple-l);letter-spacing:4px">LAMST DESIGN · GRAD SKY</div>
+  <div style="width:100%;max-width:360px;background:rgba(8,20,12,.8);border:1px solid rgba(46,134,193,.2);border-radius:8px;padding:28px 22px;margin-top:8px">
+    <p style="font-size:15px;color:var(--text);margin-bottom:6px;line-height:1.8">أدخل رقم طلبك من سلة<br><span style="font-size:12px;color:var(--text-dim)">ستجده في إيميل تأكيد الطلب</span></p>
+    <input id="orderInput" type="number" inputmode="numeric"
+      style="width:100%;background:rgba(0,0,0,.5);border:1px solid rgba(46,134,193,.3);color:var(--text);font-size:22px;padding:14px;text-align:center;border-radius:4px;outline:none;margin:16px 0;letter-spacing:3px;direction:ltr"
+      placeholder="260463882" onkeydown="if(event.key==='Enter')verifyOrder()">
+    <div id="orderErr" style="display:none;color:#E07070;font-size:13px;margin-bottom:12px"></div>
+    <button onclick="verifyOrder()" style="width:100%;padding:14px;background:linear-gradient(135deg,var(--purple-d),var(--purple-l),#52C97A,var(--purple-l),var(--purple-d));color:#fff;font-weight:700;font-size:16px;border:none;border-radius:30px;cursor:pointer;font-family:var(--ge)">
+      ابدأ تهنئة التخرج 🎓
+    </button>
+  </div>
+  <div style="font-size:12px;color:var(--text-dim)">مشكلة؟ <a href="https://wa.me/966536213415" style="color:var(--purple-l)">تواصل معنا</a></div>
+</div>
+
+<!-- المحتوى الرئيسي -->
+<div id="mainContent">
+
+<header class="brand">
+  <div class="brand-logo">لمسة</div>
+  <div class="brand-sub">LAMST DESIGN · GRAD SKY</div>
+  <div class="social-row">
+    <a class="social-link" href="https://instagram.com/lamst_design" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      @lamst_design
+    </a>
+    <a class="social-link" href="https://tiktok.com/@lamst_design" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+      @lamst_design
+    </a>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ════ STEP 1 ════ -->
+<div class="step active" id="step1">
+  <div class="sec-title">
+    <h2>تهنئة التخرج</h2>
+    <div class="sub">GRADUATION · MALE</div>
+    <div class="divider"><div class="line"></div><div class="orn">❦</div><div class="line"></div></div>
+  </div>
+  <div class="card">
+    <!-- الاسم الأول (كبير) -->
+    <div class="field">
+      <label class="field-label">
+        الاسم الأول
+        <span id="nameLockBadge" class="lock-badge">
+          <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+          مقفول
+          <button class="unlock-btn" id="unlockBtn" onclick="unlockNamesOnce()">تعديل ✏️</button>
+        </span>
+      </label>
+      <input type="text" id="firstName" class="input" placeholder="مثال: علي">
+    </div>
+
+    <!-- باقي الاسم -->
+    <div class="field">
+      <label class="field-label">اسم الأب والجد</label>
+      <input type="text" id="lastName" class="input" placeholder="مثال: بن محمد العمري">
+    </div>
+
+    <div class="divider"><div class="line"></div><div class="orn">❦</div><div class="line"></div></div>
+
+    <!-- الجامعة -->
+    <div class="field">
+      <label class="field-label">🏛️ اسم الجامعة / المعهد / المدرسة</label>
+      <input type="text" id="university" class="input" placeholder="جامعة الملك عبدالعزيز">
+    </div>
+
+    <!-- الدرجة — تظهر فقط إذا جامعة -->
+    <div class="field" id="degreeField">
+      <label class="field-label">🎓 الدرجة العلمية</label>
+      <div class="degree-grid">
+        <div class="degree-card sel" onclick="selDegree(this,'بكالوريوس')">بكالوريوس</div>
+        <div class="degree-card" onclick="selDegree(this,'ماجستير')">ماجستير</div>
+        <div class="degree-card" onclick="selDegree(this,'دكتوراه')">دكتوراه</div>
+        <div class="degree-card" onclick="selDegree(this,'دبلوم')">دبلوم</div>
+        <div class="degree-card" onclick="selDegree(this,'ثانوية')">ثانوية</div>
+        <div class="degree-card" onclick="selDegree(this,'')">بدون</div>
+      </div>
+    </div>
+
+    <!-- التخصص -->
+    <div class="field">
+      <label class="field-label">📚 التخصص (عربي)</label>
+      <input type="text" id="major" class="input" placeholder="طب الأسنان">
+    </div>
+    <div class="field">
+      <label class="field-label">📚 التخصص (إنجليزي) — اختياري</label>
+      <input type="text" id="majorEn" class="input" placeholder="Dentistry" style="direction:ltr;text-align:right">
+    </div>
+
+    <button class="btn" onclick="toStep2()" style="margin-top:20px">معاينة التهنئة ✦</button>
+  </div>
+</div>
+
+<!-- ════ STEP 2: CANVAS ════ -->
+<div class="step" id="step2">
+  <div class="sec-title">
+    <h2>تهنئتك جاهزة</h2>
+    <div class="sub">YOUR GRADUATION CARD IS READY</div>
+    <div class="divider"><div class="line"></div><div class="orn">❦</div><div class="line"></div></div>
+  </div>
+
+  <div class="canvas-wrap">
+    <div class="canvas-loading" id="canvasLoad">
+      <div class="spin"></div>
+      <div class="spin-text">جاري تجهيز التهنئة...</div>
+    </div>
+    <canvas id="gradCanvas" style="display:none"></canvas>
+  </div>
+
+  <div class="actions">
+    <button class="btn" onclick="downloadCard()" id="dlBtn">⬇ تحميل التهنئة عالية الجودة</button>
+    <div class="actions-row">
+      <button class="btn-ghost" onclick="shareCard()">📤 مشاركة</button>
+      <button class="btn-ghost" onclick="goStep(1)" id="editBtn">← تعديل البيانات</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<div class="footer">
+  ◈ LAMST DESIGN ◈<br>
+  تهنئات التخرج الملكية<br>
+  <span class="brand-name">@lamst_design</span>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════
+// STATE
+// ══════════════════════════════
+const S = {
+  firstName:'', lastName:'', university:'', degree:'بكالوريوس',
+  major:'', majorEn:'', noPhone:false,
+  orderId: localStorage.getItem('lamst_order')||'guest',
+  previewsUsed: parseInt(localStorage.getItem('lamst_grad_previews')||'0'),
+  maxPreviews: 3,
+  musicPlaying: false
+};
+
+// ══════════════════════════════
+// حماية الرابط
+// ══════════════════════════════
+(function(){
+  const saved = localStorage.getItem('lamst_order');
+  if(saved && saved.length >= 5) return;
+  document.addEventListener('DOMContentLoaded',()=>{
+    const s=document.getElementById('orderScreen');
+    const m=document.getElementById('mainContent');
+    if(s&&m){ m.style.display='none'; s.style.display='flex'; }
+  });
+})();
+
+function verifyOrder(){
+  const input=document.getElementById('orderInput').value.trim();
+  const err=document.getElementById('orderErr');
+  if(!input||!/^\d{6,12}$/.test(input)){
+    err.textContent='⚠️ رقم الطلب يجب أن يكون بين 6-12 رقم';
+    err.style.display='block'; return;
+  }
+  localStorage.setItem('lamst_order', input);
+  S.orderId = input;
+  document.getElementById('orderScreen').style.display='none';
+  document.getElementById('mainContent').style.display='block';
+}
+
+// ══════════════════════════════
+// PARTICLES
+// ══════════════════════════════
+(function(){
+  const c=document.getElementById('particles');
+  for(let i=0;i<25;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    p.style.left=Math.random()*100+'%';
+    p.style.setProperty('--dur',(7+Math.random()*10)+'s');
+    p.style.setProperty('--x',(Math.random()*60-30)+'px');
+    p.style.animationDelay=Math.random()*10+'s';
+    c.appendChild(p);
+  }
+})();
+
+// ══════════════════════════════
+// MUSIC
+// ══════════════════════════════
+const audio=document.getElementById('bgMusic');
+audio.volume=0.35;
+document.addEventListener('click',function s(){
+  if(!S.musicPlaying){audio.play().then(()=>{S.musicPlaying=true;updateMusicIcon();}).catch(()=>{});}
+  document.removeEventListener('click',s);
+},{once:true});
+function toggleMusic(){if(S.musicPlaying){audio.pause();S.musicPlaying=false;}else{audio.play().then(()=>S.musicPlaying=true);}updateMusicIcon();}
+function updateMusicIcon(){const i=document.getElementById('musicIcon');i.innerHTML=S.musicPlaying?'<path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>':'<path d="M4.34 2.93L2.93 4.34 7.29 8.7 7 9H3v6h4l5 5v-6.59l4.18 4.18c-.65.49-1.38.88-2.18 1.11v2.06c1.34-.3 2.57-.92 3.61-1.75l2.05 2.05 1.41-1.41L4.34 2.93z"/>';}
+
+// ══════════════════════════════
+// HELPERS
+// ══════════════════════════════
+function toast(msg,dur=3000){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),dur);}
+function toggleNoPhone(){S.noPhone=!S.noPhone;document.getElementById('noPhoneBox').classList.toggle('checked',S.noPhone);}
+function selDegree(el,val){document.querySelectorAll('.degree-card').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');S.degree=val;}
+
+function goStep(n){
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('step'+n).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.getElementById('progressFill').style.width=({1:30,2:100}[n]||30)+'%';
+  if(n===2) renderCanvas();
+}
+
+// ══════════════════════════════
+// LOCK NAMES
+// ══════════════════════════════
+function lockNames(){
+  ['firstName','lastName'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el){el.setAttribute('readonly','true');el.classList.add('locked');}
+  });
+  document.getElementById('nameLockBadge').style.display='flex';
+}
+function unlockNamesOnce(){
+  if(localStorage.getItem('lamst_unlocked')==='1'){toast('⚠️ استخدمت خيار التعديل مسبقاً');return;}
+  ['firstName','lastName'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el){el.removeAttribute('readonly');el.classList.remove('locked');}
+  });
+  localStorage.setItem('lamst_unlocked','1');
+  const btn=document.getElementById('unlockBtn');
+  if(btn) btn.style.display='none';
+  toast('✦ يمكنك تعديل الاسم مرة واحدة');
+}
+
+// ══════════════════════════════
+// SAVE / LOAD
+// ══════════════════════════════
+function saveData(){
+  localStorage.setItem('lamst_grad_data', JSON.stringify({
+    firstName:S.firstName, lastName:S.lastName, university:S.university,
+    degree:S.degree, major:S.major, majorEn:S.majorEn, noPhone:S.noPhone
+  }));
+}
+function loadData(){
+  try{
+    const raw=localStorage.getItem('lamst_grad_data');
+    if(!raw) return;
+    const d=JSON.parse(raw);
+    Object.assign(S,d);
+    if(d.firstName) document.getElementById('firstName').value=d.firstName;
+    if(d.lastName)  document.getElementById('lastName').value=d.lastName;
+    if(d.university)document.getElementById('university').value=d.university;
+    if(d.major)     document.getElementById('major').value=d.major;
+    if(d.majorEn)   document.getElementById('majorEn').value=d.majorEn;
+    if(d.noPhone)   document.getElementById('noPhoneBox').classList.add('checked');
+    if(d.degree){
+      document.querySelectorAll('.degree-card').forEach(c=>{
+        if(c.textContent===d.degree){c.classList.add('sel');}
+        else c.classList.remove('sel');
+      });
+    }
+    if(localStorage.getItem('lamst_locked')==='1') setTimeout(lockNames,100);
+    if(localStorage.getItem('lamst_unlocked')==='1'){
+      setTimeout(()=>{const b=document.getElementById('unlockBtn');if(b)b.style.display='none';},150);
+    }
+    if(d.firstName) toast('✦ تم استرجاع بياناتك');
+  }catch(e){}
+}
+
+// ══════════════════════════════
+// STEP 2
+// ══════════════════════════════
+function toStep2(){
+  S.firstName = document.getElementById('firstName').value.trim();
+  S.lastName  = document.getElementById('lastName').value.trim();
+  S.university= document.getElementById('university').value.trim();
+  S.major     = document.getElementById('major').value.trim();
+  S.majorEn   = document.getElementById('majorEn').value.trim();
+  if(!S.firstName){toast('⚠️ أدخل الاسم الأول');return;}
+
+  // تحقق مرات المعاينة
+  const used = parseInt(localStorage.getItem('lamst_grad_previews')||'0');
+  if(used >= S.maxPreviews){
+    toast('🔒 انتهت مرات التعديل — تواصل معنا',4000);return;
+  }
+  const newUsed = used+1;
+  localStorage.setItem('lamst_grad_previews', newUsed);
+  if(newUsed === S.maxPreviews-1) setTimeout(()=>toast('⚠️ تبقت مرة تعديل واحدة فقط',4000),500);
+
+  // قفل الاسم
+  if(!document.getElementById('firstName').classList.contains('locked')){
+    lockNames();
+    localStorage.setItem('lamst_locked','1');
+  }
+
+  saveData();
+  goStep(2);
+
+  // قفل أزرار التعديل بعد آخر مرة
+  if(newUsed >= S.maxPreviews){
+    setTimeout(()=>{
+      const editBtn=document.getElementById('editBtn');
+      if(editBtn){editBtn.disabled=true;editBtn.style.opacity='0.3';}
+      toast('🔒 انتهت مرات التعديل — يمكنك التحميل فقط',5000);
+    },600);
+  }
+}
+
+// ══════════════════════════════
+// CANVAS RENDER
+// ══════════════════════════════
+async function renderCanvas(){
+  const load=document.getElementById('canvasLoad');
+  const canvas=document.getElementById('gradCanvas');
+  load.style.display='flex'; canvas.style.display='none';
+  await document.fonts.ready;
+
+  // أبعاد القالب — نفس نسبة الصورة المرفوعة
+  const W=814, H=1448;
+  canvas.width=W; canvas.height=H;
+  const ctx=canvas.getContext('2d');
+  const cx=W/2;
+
+  const loadImg=src=>new Promise(ok=>{const img=new Image();img.crossOrigin='anonymous';img.onload=()=>ok(img);img.onerror=()=>ok(null);img.src=src;});
+
+  // القالب
+  const tpl=await loadImg('/assets/template-male-sky.jpg');
+  if(tpl) ctx.drawImage(tpl,0,0,W,H);
+  else{ctx.fillStyle='#060C08';ctx.fillRect(0,0,W,H);}
+
+  function txt(text,x,y,{size=30,color='#fff',family="'GE SS Two','Tajawal',sans-serif",weight='400',shadow=true,align='center'}={}){
+    ctx.font=`${weight} ${size}px ${family}`;
+    ctx.fillStyle=color; ctx.textAlign=align;
+    ctx.textBaseline='middle'; ctx.direction='rtl';
+    ctx.shadowColor=shadow?'rgba(0,0,0,.9)':'transparent';
+    ctx.shadowBlur=shadow?10:0; ctx.shadowOffsetY=shadow?2:0;
+    ctx.fillText(text,x,y);
+    ctx.shadowBlur=0; ctx.shadowOffsetY=0;
+  }
+
+  // ══ النصوص تبدأ من H*0.50 وتملأ المساحة حتى الأسفل ══
+  const GE = "'GE SS Two','Tajawal',sans-serif";
+  const AM = "'Amiri',serif";
+  let y = H*0.50;
+  const gap = (H*0.96 - y);
+
+  // حساب عدد العناصر لتوزيعها بالتساوي
+  const lines = [];
+  lines.push({txt:'الحمد لله الذي يسر البدايات', size:21, color:'rgba(255,255,255,.85)', weight:'700', family:GE});
+  lines.push({txt:'وأكمل النهايات وبلغنا الغايات', size:21, color:'rgba(255,255,255,.85)', weight:'700', family:GE});
+  lines.push({type:'line', color:'rgba(201,169,97,.5)'});
+  lines.push({txt:'تم بفضل الله وتوفيقه تخرجي من', size:19, color:'rgba(255,255,255,.7)', family:GE});
+  if(S.university) lines.push({txt:S.university, size:28, color:'#BBDEFB', weight:'700', family:GE});
+  if(S.degree && S.degree!=='بدون') lines.push({txt:'بدرجة '+S.degree, size:19, color:'rgba(255,255,255,.65)', family:GE});
+  if(S.major){
+    lines.push({txt:'في تخصص', size:19, color:'rgba(255,255,255,.65)', family:GE});
+    lines.push({txt:S.major, size:26, color:'#BBDEFB', weight:'700', family:GE});
+    if(S.majorEn) lines.push({txt:S.majorEn, size:17, color:'rgba(187,222,251,.55)', family:GE});
+  }
+  lines.push({type:'line', color:'rgba(46,134,193,.5)'});
+  lines.push({txt:S.firstName, size:62, color:'#FFFFFF', weight:'700', family:GE, id:'fname'});
+  lines.push({type:'line', color:'rgba(46,134,193,.4)'});
+  // @lamst_design يُرسم في الأسفل مباشرة
+
+  // توزيع الارتفاع
+  const lineH = gap / (lines.length + 1);
+  let cy2 = y + lineH;
+  let fnameY = 0;
+
+  for(const l of lines){
+    if(l.type==='spacer'){ cy2 += lineH*1.2; continue; }
+    if(l.type==='line'){
+      const lg=ctx.createLinearGradient(0,0,W,0);
+      lg.addColorStop(0,'transparent'); lg.addColorStop(.5,l.color); lg.addColorStop(1,'transparent');
+      ctx.strokeStyle=lg; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.moveTo(80,cy2); ctx.lineTo(W-80,cy2); ctx.stroke();
+    } else {
+      txt(l.txt, cx, cy2, {size:l.size||22, color:l.color||'#fff', weight:l.weight||'400', family:l.family||GE});
+      if(l.id==='fname') fnameY = cy2;
+    }
+    cy2 += lineH;
+  }
+
+  // اسم الأب تحت الاسم الرئيسي بـ offset ثابت
+  if(S.lastName && fnameY>0){
+    txt(S.lastName, cx, fnameY+72, {size:24, color:'rgba(187,222,251,.85)', family:GE});
+  }
+
+  // @lamst_design ثابت أسفل الكانفاس
+  txt('@lamst_design', cx, H*0.967, {size:18, color:'rgba(46,134,193,.7)', family:GE});
+
+  load.style.display='none'; canvas.style.display='block';
+}
+
+// ══════════════════════════════
+// DOWNLOAD / SHARE
+// ══════════════════════════════
+async function downloadCard(){
+  const btn=document.getElementById('dlBtn');
+  btn.disabled=true; btn.textContent='⏳ جاري التجهيز...';
+  try{
+    const canvas=document.getElementById('gradCanvas');
+    canvas.toBlob(blob=>{
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');
+      a.href=url;
+      a.download=`lamst_grad_${S.firstName}.png`.replace(/\s+/g,'_');
+      document.body.appendChild(a); a.click();
+      document.body.removeChild(a); URL.revokeObjectURL(url);
+      toast('✦ تم تحميل التهنئة');
+    },'image/png',1.0);
+  }catch(e){toast('⚠️ خطأ في التحميل');}
+  finally{setTimeout(()=>{btn.disabled=false;btn.textContent='⬇ تحميل التهنئة عالية الجودة';},1500);}
+}
+
+function shareCard(){
+  if(navigator.share) navigator.share({title:'تهنئة تخرج من لمسة',text:`مبروك تخرج ${S.firstName}`,url:location.href}).catch(()=>{});
+  else{navigator.clipboard.writeText(location.href);toast('✦ تم نسخ الرابط');}
+}
+
+// ══════════════════════════════
+// PROTECTION
+// ══════════════════════════════
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('dragstart',e=>e.preventDefault());
+document.addEventListener('selectstart',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey&&['s','u','p'].includes(e.key.toLowerCase()))||e.key==='F12'||(e.ctrlKey&&e.shiftKey&&['i','j','c'].includes(e.key.toLowerCase()))){
+    e.preventDefault(); toast('⚠️ هذا المحتوى محمي',3000);
+  }
+});
+const imgObserver=new MutationObserver(()=>{document.querySelectorAll('img:not([draggable="false"])').forEach(img=>{img.style.pointerEvents='none';img.setAttribute('draggable','false');});});
+imgObserver.observe(document.body,{childList:true,subtree:true});
+
+// تشغيل
+loadData();
+</script>
+</body>
+</html>
